@@ -1,0 +1,1040 @@
+<title>Elisa Conil</title>
+
+<style>
+:root{
+  --paper:#EDEFF3;
+  --surface:#FFFFFF;
+  --surface-2:#F5F6F9;
+  --ink:#10162B;
+  --ink-soft:#4C5568;
+  --ink-faint:#7C8497;
+  --line:#D2D7E1;
+  --line-soft:#E2E6ED;
+  --accent:#1B3AD1;
+  --accent-ink:#1B3AD1;
+  --accent-contrast:#FFFFFF;
+  --accent-wash:rgba(27,58,209,.07);
+  --good:#0F6355;
+  --good-wash:rgba(15,99,85,.09);
+  --grid:rgba(16,22,43,.055);
+  --shadow:0 1px 2px rgba(16,22,43,.05), 0 12px 28px -18px rgba(16,22,43,.35);
+
+  --f-display:"Avenir Next","Avenir","Futura","Century Gothic","Corbel","Segoe UI",system-ui,sans-serif;
+  --f-body:"Charter","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --f-mono:ui-monospace,"SF Mono",SFMono-Regular,"Cascadia Mono","Segoe UI Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0A0F1D;
+    --surface:#111829;
+    --surface-2:#161E32;
+    --ink:#E9ECF4;
+    --ink-soft:#A3ACC1;
+    --ink-faint:#78829B;
+    --line:#26314A;
+    --line-soft:#1D2639;
+    --accent:#7E9BFF;
+    --accent-ink:#7E9BFF;
+    --accent-contrast:#0A0F1D;
+    --accent-wash:rgba(126,155,255,.12);
+    --good:#48B7A2;
+    --good-wash:rgba(72,183,162,.14);
+    --grid:rgba(233,236,244,.06);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -20px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0A0F1D;
+  --surface:#111829;
+  --surface-2:#161E32;
+  --ink:#E9ECF4;
+  --ink-soft:#A3ACC1;
+  --ink-faint:#78829B;
+  --line:#26314A;
+  --line-soft:#1D2639;
+  --accent:#7E9BFF;
+  --accent-ink:#7E9BFF;
+  --accent-contrast:#0A0F1D;
+  --accent-wash:rgba(126,155,255,.12);
+  --good:#48B7A2;
+  --good-wash:rgba(72,183,162,.14);
+  --grid:rgba(233,236,244,.06);
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -20px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{animation:none !important;transition:none !important}
+}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:var(--paper);
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:60px}
+.mark{
+  font-family:var(--f-display);font-weight:700;letter-spacing:-.02em;font-size:1rem;
+  text-decoration:none;display:flex;align-items:baseline;gap:.5rem;
+}
+.mark span{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:400}
+.topnav{display:flex;gap:1.5rem;font-family:var(--f-display);font-size:.83rem;letter-spacing:.01em}
+.topnav a{text-decoration:none;color:var(--ink-soft);padding:.2rem 0;border-bottom:1px solid transparent}
+.topnav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+@media (max-width:820px){.topnav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(120% 85% at 22% 8%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(120% 85% at 22% 8%,#000 0%,transparent 72%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;padding:5.5rem 0 3.5rem}
+.eyebrow{
+  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--accent-ink);margin:0 0 1.6rem;display:flex;align-items:center;gap:.7rem;
+}
+.eyebrow::after{content:"";height:1px;flex:1;max-width:160px;background:var(--line)}
+h1{
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(3rem,9.5vw,6.4rem);line-height:.92;letter-spacing:-.045em;
+  margin:0;text-wrap:balance;
+}
+.role{
+  font-family:var(--f-display);font-weight:600;
+  font-size:clamp(1.1rem,2.6vw,1.6rem);letter-spacing:-.015em;
+  margin:1.1rem 0 0;color:var(--ink-soft);
+}
+.role em{font-style:normal;color:var(--accent-ink)}
+.lede{max-width:62ch;margin:1.9rem 0 0;font-size:1.12rem;color:var(--ink-soft)}
+.lede strong{color:var(--ink);font-weight:600}
+
+.sectors{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.9rem}
+.sector{
+  font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:2px;padding:.34rem .6rem;color:var(--ink-soft);
+  background:var(--surface);
+}
+
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  margin-top:3.4rem;border-top:1px solid var(--line);
+}
+.stat{padding:1.4rem 1.4rem 1.4rem 0;border-right:1px solid var(--line-soft)}
+.stat:last-child{border-right:0}
+.stat b{
+  display:block;font-family:var(--f-display);font-weight:700;
+  font-size:clamp(1.9rem,4.4vw,2.9rem);letter-spacing:-.04em;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.stat b small,.r b small{font-size:.4em;font-weight:600;letter-spacing:0;opacity:.75}
+.stat span{
+  display:block;margin-top:.5rem;font-family:var(--f-display);font-size:.82rem;
+  color:var(--ink-soft);line-height:1.4;
+}
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid var(--line-soft);padding-left:0}
+  .stat:nth-child(2n){border-right:0}
+}
+
+/* ---------- generic section ---------- */
+section{padding:4.6rem 0}
+.sec-head{display:flex;align-items:baseline;gap:1.1rem;margin-bottom:2.6rem}
+.sec-num{
+  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.16em;color:var(--ink-faint);
+  padding-top:.35rem;white-space:nowrap;
+}
+h2{
+  font-family:var(--f-display);font-weight:700;letter-spacing:-.032em;
+  font-size:clamp(1.6rem,4vw,2.35rem);line-height:1.06;margin:0;text-wrap:balance;
+}
+.sec-sub{font-size:1rem;color:var(--ink-soft);max-width:58ch;margin:.7rem 0 0}
+
+/* ---------- strengths ---------- */
+#profil{background:var(--surface);border-block:1px solid var(--line)}
+.strengths{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.strength{background:var(--surface);padding:1.7rem 1.5rem}
+.strength h3{
+  font-family:var(--f-display);font-size:1rem;font-weight:600;letter-spacing:-.012em;
+  margin:0 0 .6rem;line-height:1.3;
+}
+.strength p{margin:0;font-size:.95rem;color:var(--ink-soft);line-height:1.6}
+.strength .tick{
+  display:block;width:22px;height:2px;background:var(--accent);margin-bottom:1.1rem;
+}
+
+/* ---------- timeline ---------- */
+.tl{border-top:1px solid var(--line)}
+.tl-row{
+  display:grid;grid-template-columns:112px 1fr 92px;gap:1.2rem;align-items:baseline;
+  padding:1.05rem 0;border-bottom:1px solid var(--line-soft);
+  text-decoration:none;position:relative;
+}
+.tl-row:hover{background:var(--accent-wash)}
+.tl-co{
+  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tl-role{font-family:var(--f-display);font-weight:600;font-size:1.02rem;letter-spacing:-.015em}
+.tl-row:hover .tl-role{color:var(--accent-ink)}
+.tl-dur{
+  font-family:var(--f-mono);font-size:.72rem;color:var(--ink-soft);text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.tl-bar{grid-column:1 / -1;height:3px;background:var(--line-soft);border-radius:2px;margin-top:.55rem;position:relative;overflow:hidden}
+.tl-bar i{position:absolute;inset-block:0;left:0;background:var(--accent);border-radius:2px;display:block}
+.tl-note{
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-faint);padding-top:.9rem;
+}
+@media (max-width:640px){
+  .tl-row{grid-template-columns:1fr auto}
+  .tl-co{grid-column:1 / -1}
+}
+
+/* ---------- missions ---------- */
+#missions{background:var(--surface);border-block:1px solid var(--line)}
+.mission-grid{display:grid;grid-template-columns:210px 1fr;gap:3.2rem;align-items:start}
+@media (max-width:960px){.mission-grid{grid-template-columns:1fr;gap:0}.mindex{display:none}}
+.mindex{position:sticky;top:92px}
+.mindex p{
+  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-faint);margin:0 0 1rem;
+}
+.mindex ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.1rem}
+.mindex a{
+  display:block;text-decoration:none;font-family:var(--f-display);font-size:.85rem;
+  line-height:1.35;color:var(--ink-faint);padding:.4rem 0 .4rem .8rem;
+  border-left:2px solid var(--line-soft);
+}
+.mindex a:hover{color:var(--ink)}
+.mindex a.on{color:var(--accent-ink);border-left-color:var(--accent);font-weight:600}
+
+.fiches{display:flex;flex-direction:column;gap:3.4rem}
+.fiche{scroll-margin-top:92px}
+.fiche + .fiche{border-top:1px solid var(--line);padding-top:3.4rem}
+.f-tag{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;
+  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-faint);margin:0 0 .8rem;
+}
+.f-tag b{color:var(--accent-ink);font-weight:400;letter-spacing:.13em}
+.f-tag i{font-style:normal;color:var(--line)}
+.fiche h3{
+  font-family:var(--f-display);font-weight:700;letter-spacing:-.03em;
+  font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.1;margin:0;text-wrap:balance;
+}
+.f-context{max-width:64ch;color:var(--ink-soft);margin:1.1rem 0 0;font-size:1.02rem}
+.f-context b{color:var(--ink);font-weight:600}
+
+.f-body{display:grid;grid-template-columns:1fr 232px;gap:2.6rem;margin-top:2rem;align-items:start}
+@media (max-width:820px){.f-body{grid-template-columns:1fr;gap:1.8rem}}
+
+.blocks{display:flex;flex-direction:column;gap:1.5rem}
+.block h4{
+  font-family:var(--f-display);font-size:.95rem;font-weight:600;letter-spacing:-.008em;
+  margin:0 0 .55rem;
+}
+.block ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.42rem}
+.block li{
+  font-family:var(--f-display);font-size:.92rem;line-height:1.5;color:var(--ink-soft);
+  padding-left:1rem;position:relative;
+}
+.block li::before{
+  content:"";position:absolute;left:0;top:.62em;width:5px;height:1px;background:var(--ink-faint);
+}
+.block li b{color:var(--ink);font-weight:600}
+
+.meta{display:flex;flex-direction:column;gap:1.35rem;padding:1.3rem;background:var(--surface-2);border:1px solid var(--line-soft)}
+.meta section{padding:0}
+.meta h5{
+  font-family:var(--f-mono);font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink-faint);margin:0 0 .6rem;font-weight:400;
+}
+.meta ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.28rem}
+.meta li{font-family:var(--f-display);font-size:.84rem;line-height:1.4;color:var(--ink-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:.32rem}
+.chip{
+  font-family:var(--f-display);font-size:.76rem;line-height:1;padding:.36rem .55rem;
+  border:1px solid var(--line);border-radius:2px;color:var(--ink);background:var(--surface);
+}
+
+.results{margin-top:2rem;border-top:2px solid var(--ink);padding-top:1.1rem}
+.results > p{
+  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-faint);margin:0 0 1.1rem;
+}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.1rem}
+.r{border-left:2px solid var(--good);padding-left:.85rem}
+.r b{
+  display:block;font-family:var(--f-display);font-weight:700;letter-spacing:-.035em;
+  font-size:clamp(1.5rem,3.4vw,2.05rem);line-height:1;color:var(--good);
+  font-variant-numeric:tabular-nums;
+}
+.r span{display:block;margin-top:.45rem;font-family:var(--f-display);font-size:.85rem;color:var(--ink-soft);line-height:1.4}
+.r.pending{border-left-color:var(--line)}
+.r.pending b{color:var(--ink-faint);font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+
+/* ---------- skills ---------- */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2.2rem}
+.skillcol h3{
+  font-family:var(--f-mono);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent-ink);margin:0 0 .9rem;font-weight:400;
+  padding-bottom:.6rem;border-bottom:1px solid var(--line);
+}
+.skillcol ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.skillcol li{font-family:var(--f-display);font-size:.92rem;color:var(--ink-soft);line-height:1.45}
+
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin-top:3rem}
+.edu > div{background:var(--surface);padding:1.4rem 1.4rem}
+.edu h4{font-family:var(--f-mono);font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .7rem;font-weight:400}
+.edu p{margin:0;font-family:var(--f-display);font-size:.95rem;color:var(--ink);line-height:1.5}
+.edu p + p{margin-top:.3rem;color:var(--ink-soft)}
+#competences{background:var(--surface);border-block:1px solid var(--line)}
+#competences .edu > div{background:var(--surface-2)}
+
+/* ---------- contact ---------- */
+#contact .wrap{padding-block:1rem}
+.cta{
+  display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;
+  padding-bottom:2.4rem;border-bottom:1px solid var(--line);
+}
+@media (max-width:720px){.cta{grid-template-columns:1fr;align-items:start}}
+.cta h2{font-size:clamp(1.8rem,5vw,3rem)}
+.links{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn{
+  font-family:var(--f-display);font-size:.9rem;font-weight:600;text-decoration:none;
+  padding:.72rem 1.15rem;border:1px solid var(--ink);color:var(--ink);
+  display:inline-flex;align-items:center;gap:.5rem;transition:background .15s ease,color .15s ease;
+}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast)}
+.btn.primary:hover{filter:brightness(1.08);background:var(--accent);color:var(--accent-contrast)}
+.cta .sec-num{display:block;margin-bottom:1rem;padding-top:0}
+footer{
+  padding:1.6rem 0 3rem;
+  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+</style>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="mark" href="#top">Elisa Conil <span>Product</span></a>
+    <nav class="topnav">
+      <a href="#profil">Profil</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#missions">Missions</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Senior Product Manager — 8 ans d'expérience</p>
+    <h1>Elisa Conil</h1>
+    <p class="role">Stratégie produit, discovery &amp; delivery <em>—</em> environnements complexes et réglementés</p>
+    <p class="lede">Je conçois et pilote des produits digitaux en alliant <strong>vision stratégique</strong>, <strong>design centré utilisateur</strong> et <strong>approche data-driven</strong>. J'accompagne les équipes dans la structuration de la roadmap, l'itération rapide et la mise en marché de solutions à forte valeur ajoutée — de la discovery jusqu'au go-to-market, en sécurisant l'exécution par un pilotage opérationnel rigoureux.</p>
+    <div class="sectors">
+      <span class="sector">Banque &amp; services financiers</span>
+      <span class="sector">Hôtellerie</span>
+      <span class="sector">Conseil &amp; IT</span>
+      <span class="sector">Secteur réglementé</span>
+      <span class="sector">Produits IA</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>8 ans</b><span>d'expérience en product management et transformation digitale</span></div>
+      <div class="stat"><b>4</b><span>grands groupes : BNP&nbsp;Paribas, BPCE, IBM, Accor</span></div>
+      <div class="stat"><b>3</b><span>consultants managés au sein d'une cellule de pilotage</span></div>
+      <div class="stat"><b>10<small>/mois</small></b><span>nouvelles fonctionnalités mobile &amp; web pilotées</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="profil">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <div>
+        <h2>Ce que j'apporte à une équipe produit</h2>
+        <p class="sec-sub">Cinq constantes sur huit ans de missions, du pilotage de portefeuille à la conception de produits IA.</p>
+      </div>
+    </div>
+    <div class="strengths">
+      <div class="strength">
+        <span class="tick"></span>
+        <h3>Product management confirmé</h3>
+        <p>8 ans de pilotage de produits digitaux au sein de grands groupes, avec une forte capacité à faire l'interface entre métiers, IT et instances de gouvernance.</p>
+      </div>
+      <div class="strength">
+        <span class="tick"></span>
+        <h3>Produits process &amp; réglementaires</h3>
+        <p>Habituée à concevoir, formaliser et optimiser des processus métier outillés — workflows, outils internes — avec une approche structurée et orientée efficacité opérationnelle.</p>
+      </div>
+      <div class="strength">
+        <span class="tick"></span>
+        <h3>Culture delivery &amp; coordination</h3>
+        <p>Pilotage de programmes de transformation (roadmaps, OKR, delivery) garantissant la tenue des engagements, la lisibilité des trajectoires et la sécurisation des jalons.</p>
+      </div>
+      <div class="strength">
+        <span class="tick"></span>
+        <h3>Pilotage par la valeur</h3>
+        <p>Cadrage des besoins, priorisation des backlogs et arbitrage par l'impact métier, avec des résultats mesurables en conformité, productivité et satisfaction utilisateurs.</p>
+      </div>
+      <div class="strength">
+        <span class="tick"></span>
+        <h3>Agilité &amp; transversalité</h3>
+        <p>Pratique avancée de Scrum, animation des rituels, rédaction de features et user stories, coordination étroite avec les équipes produit, design et techniques.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <div>
+        <h2>Parcours</h2>
+        <p class="sec-sub">Sept missions, de la plus récente à la plus ancienne. La barre indique la durée relative de chacune.</p>
+      </div>
+    </div>
+    <div class="tl">
+      <a class="tl-row" href="#accor">
+        <span class="tl-co">Accor</span>
+        <span class="tl-role">Product Manager Innovation</span>
+        <span class="tl-dur">6 mois</span>
+        <span class="tl-bar"><i style="width:17%"></i></span>
+      </a>
+      <a class="tl-row" href="#eso">
+        <span class="tl-co">ESO — perso</span>
+        <span class="tl-role">Co-owner &amp; Lead Product</span>
+        <span class="tl-dur">1 an</span>
+        <span class="tl-bar"><i style="width:33%"></i></span>
+      </a>
+      <a class="tl-row" href="#ibm">
+        <span class="tl-co">IBM</span>
+        <span class="tl-role">Chief of Staff — BU UX</span>
+        <span class="tl-dur">1 an</span>
+        <span class="tl-bar"><i style="width:33%"></i></span>
+      </a>
+      <a class="tl-row" href="#bpce">
+        <span class="tl-co">BPCE</span>
+        <span class="tl-role">Product Manager — conformité DSP2</span>
+        <span class="tl-dur">2 ans</span>
+        <span class="tl-bar"><i style="width:67%"></i></span>
+      </a>
+      <a class="tl-row" href="#bnp-pm">
+        <span class="tl-co">BNP Paribas</span>
+        <span class="tl-role">Product Manager — outil de pilotage</span>
+        <span class="tl-dur">1 an</span>
+        <span class="tl-bar"><i style="width:33%"></i></span>
+      </a>
+      <a class="tl-row" href="#audit">
+        <span class="tl-co">BNP Paribas</span>
+        <span class="tl-role">Audit de l'organisation produit</span>
+        <span class="tl-dur">4 mois</span>
+        <span class="tl-bar"><i style="width:11%"></i></span>
+      </a>
+      <a class="tl-row" href="#pmo">
+        <span class="tl-co">BNP Paribas</span>
+        <span class="tl-role">Lead PMO — plan DM 2020</span>
+        <span class="tl-dur">3 ans</span>
+        <span class="tl-bar"><i style="width:100%"></i></span>
+      </a>
+      <p class="tl-note"><span>2015</span><span>Conseil en transformation digitale</span><span>2026</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="missions">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <div>
+        <h2>Missions en détail</h2>
+        <p class="sec-sub">Le contexte, ce que j'ai fait, avec qui, et ce que ça a produit.</p>
+      </div>
+    </div>
+
+    <div class="mission-grid">
+      <nav class="mindex" aria-label="Sommaire des missions">
+        <p>Sommaire</p>
+        <ol>
+          <li><a href="#accor">Accor — PM Innovation</a></li>
+          <li><a href="#eso">ESO — Co-owner</a></li>
+          <li><a href="#ibm">IBM — Chief of Staff</a></li>
+          <li><a href="#bpce">BPCE — DSP2</a></li>
+          <li><a href="#bnp-pm">BNP — Outil de pilotage</a></li>
+          <li><a href="#audit">BNP — Audit produit</a></li>
+          <li><a href="#pmo">BNP — Lead PMO</a></li>
+        </ol>
+      </nav>
+
+      <div class="fiches">
+
+        <!-- ACCOR -->
+        <article class="fiche" id="accor">
+          <p class="f-tag"><b>Accor</b><i>/</i>Product Manager Innovation<i>/</i>6 mois</p>
+          <h3>Sécuriser des POC IA en vue du passage à l'échelle</h3>
+          <p class="f-context">L'équipe Innovation est le moteur de l'innovation chez Accor : elle agit en éclaireur pour identifier, prioriser et tester rapidement les tendances du marché afin de forger des convictions business. <b>L'enjeu de la mission était double : sécuriser les POC en vue de leur passage à l'échelle, et optimiser le way of working de l'équipe.</b></p>
+          <div class="f-body">
+            <div class="blocks">
+              <div class="block">
+                <h4>AI Product</h4>
+                <ul>
+                  <li>Veille marché et technologique sur les usages émergents de l'IA dans l'hôtellerie</li>
+                  <li>Analyse des fonctionnalités innovantes du secteur, transposition au contexte Accor et évaluation de leur impact métier</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Cadrage &amp; déploiement des POC IA</h4>
+                <ul>
+                  <li><b>POC 1 —</b> recherche en langage naturel sur les sites des hôtels Accor</li>
+                  <li><b>POC 2 —</b> collecte vocale des retours clients post-séjour</li>
+                  <li>Restitution des enseignements et recommandation des suites à donner</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Acculturation IA</h4>
+                <ul>
+                  <li>Newsletter hebdomadaire sur l'innovation IA (hospitality et pure players)</li>
+                  <li>Organisation d'événements IA : tables rondes et démos avec OpenAI, The Fork, Payfit</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Amélioration continue</h4>
+                <ul>
+                  <li>Mise en place de skills partagés : analyse de tests utilisateurs, génération de présentations, rédaction d'US et de specs fonctionnelles</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="meta">
+              <section>
+                <h5>Équipe</h5>
+                <ul><li>1 développeur fullstack</li></ul>
+              </section>
+              <section>
+                <h5>Parties prenantes</h5>
+                <ul><li>Équipe Product</li><li>Équipe Design</li><li>Équipe Legacy</li></ul>
+              </section>
+              <section>
+                <h5>Compétences mobilisées</h5>
+                <div class="chips">
+                  <span class="chip">Stratégie produit</span>
+                  <span class="chip">POC IA</span>
+                  <span class="chip">RAG</span>
+                  <span class="chip">Ops IA</span>
+                  <span class="chip">Prototypage</span>
+                  <span class="chip">Tests utilisateurs</span>
+                </div>
+              </section>
+            </aside>
+          </div>
+          <div class="results">
+            <p>Résultats</p>
+            <div class="rgrid">
+              <div class="r"><b>4 skills</b><span>créés et utilisés par plus de 20 Product Managers et Product Designers</span></div>
+              <div class="r"><b>2 POC IA</b><span>cadrés, déployés et restitués avec recommandation de suite</span></div>
+              <div class="r pending"><b>Mesure en cours</b><span>Recherche en langage naturel : volume de requêtes et taux de réponse en cours de collecte</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ESO -->
+        <article class="fiche" id="eso">
+          <p class="f-tag"><b>ESO</b><i>/</i>Projet personnel<i>/</i>Co-owner &amp; Lead Product<i>/</i>1 an</p>
+          <h3>Une application mobile from scratch, de la vision au story mapping</h3>
+          <p class="f-context">Co-construction d'une application mobile dédiée à l'univers de la bachata, avec pour ambition de simplifier le quotidien des passionnés : un calendrier des événements dans le sud de la France et des fonctionnalités communautaires favorisant les échanges et l'organisation collective. <b>Un cycle produit complet mené de bout en bout, du benchmark aux user stories.</b></p>
+          <div class="f-body">
+            <div class="blocks">
+              <div class="block">
+                <h4>Contextualisation</h4>
+                <ul>
+                  <li>Benchmark et SWOT, cartographie de l'écosystème : écoles, DJs, organisateurs, festivals, professeurs</li>
+                  <li>Identification des opportunités produit et définition de la vision</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Exploration</h4>
+                <ul>
+                  <li>Immersion terrain et interviews qualitatives et quantitatives</li>
+                  <li>Ateliers d'exploration (experience map workshop)</li>
+                  <li>Identification des personas et des pain points</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Définition &amp; idéation</h4>
+                <ul>
+                  <li>Priorisation des pain points et formalisation du problème à résoudre</li>
+                  <li>Ateliers d'idéation et co-conception</li>
+                  <li>Priorisation des fonctionnalités, définition du MVP et prototypage</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Delivery</h4>
+                <ul>
+                  <li>Atelier de story mapping</li>
+                  <li>Rédaction des user stories</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="meta">
+              <section>
+                <h5>Équipe</h5>
+                <ul><li>1 développeur fullstack</li><li>1 expert métier (passionné de bachata)</li><li>1 Product Manager (Elisa)</li></ul>
+              </section>
+              <section>
+                <h5>Compétences mobilisées</h5>
+                <div class="chips">
+                  <span class="chip">Design Thinking</span>
+                  <span class="chip">Product research</span>
+                  <span class="chip">Market research</span>
+                  <span class="chip">Stratégie produit</span>
+                  <span class="chip">Story mapping</span>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </article>
+
+        <!-- IBM -->
+        <article class="fiche" id="ibm">
+          <p class="f-tag"><b>IBM</b><i>/</i>Chief of Staff — BU UX<i>/</i>1 an</p>
+          <h3>Traduire un plan de transformation à 5 ans en actions concrètes</h3>
+          <p class="f-context">Mon rôle était d'accompagner la Service Line Leader de la BU UX dans le lancement d'un plan de transformation à cinq ans, ainsi que dans le pilotage des activités de la BU : structurer la stratégie, assurer la coordination des chantiers et maintenir une gouvernance fluide. <b>L'enjeu principal était de traduire l'ambition en actions concrètes, dans un environnement exigeant.</b></p>
+          <div class="f-body">
+            <div class="blocks">
+              <div class="block">
+                <h4>Accompagnement stratégique</h4>
+                <ul>
+                  <li>Co-conception de la vision de la BU, des missions par équipe et des objectifs business et opérationnels</li>
+                  <li>Mise en place d'une approche OKR</li>
+                  <li>Co-conception d'une nouvelle approche de go-to-market</li>
+                  <li>Animation d'ateliers de brainstorming avec les C-levels</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Accompagnement opérationnel</h4>
+                <ul>
+                  <li>Suivi et optimisation des processus internes : reporting, gouvernance, rituels de pilotage</li>
+                  <li>Coordination et co-réalisation de projets transverses à fort enjeu (turnover, formation)</li>
+                  <li>Préparation et animation des instances clés : comités exécutifs, séminaires</li>
+                  <li>Gestion des priorités et accompagnement à la prise de décision</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="meta">
+              <section>
+                <h5>Parties prenantes</h5>
+                <ul><li>Service Line Leader</li><li>Practice Leader</li><li>Sales</li><li>Direction France, UK, UE</li><li>Équipes opérationnelles</li></ul>
+              </section>
+              <section>
+                <h5>Compétences mobilisées</h5>
+                <div class="chips">
+                  <span class="chip">OKR</span>
+                  <span class="chip">Analyse stratégique</span>
+                  <span class="chip">Modèles de gouvernance</span>
+                  <span class="chip">Performance opérationnelle</span>
+                  <span class="chip">Go-to-market</span>
+                </div>
+              </section>
+            </aside>
+          </div>
+          <div class="results">
+            <p>Résultats</p>
+            <div class="rgrid">
+              <div class="r"><b>3 mois</b><span>pour élaborer et faire valider une feuille de route à 5 ans</span></div>
+              <div class="r"><b>8 semaines</b><span>pour définir des KPIs partagés et déployer un tableau de bord opérationnel</span></div>
+              <div class="r"><b>&gt; 80 %</b><span>de taux de réalisation des actions décidées en comité exécutif</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- BPCE -->
+        <article class="fiche" id="bpce">
+          <p class="f-tag"><b>BPCE</b><i>/</i>Product Manager<i>/</i>2 ans</p>
+          <h3>Mettre 20+ régions en conformité DSP2 sans casser l'expérience client</h3>
+          <p class="f-context">La directive européenne DSP2 impose aux banques de renforcer l'authentification de leurs clients lors des opérations dites « sensibles » : les parcours utilisateurs ont dû être mis en conformité. <b>La difficulté résidait dans l'adaptation rapide des parcours et des contrôles de sécurité, tout en garantissant une expérience client fluide et en coordonnant de nombreux acteurs internes et externes.</b></p>
+          <div class="f-body">
+            <div class="blocks">
+              <div class="block">
+                <h4>Pilotage de la refonte UX</h4>
+                <ul>
+                  <li>Arbitrage et priorisation d'un backlog complexe intégrant des spécificités régionales divergentes, tout en garantissant la conformité réglementaire</li>
+                  <li>Coordination et alignement de plus de 20 responsables régionaux autonomes</li>
+                  <li>Animation de comités de pilotage pour harmoniser les visions locales au sein d'une stratégie produit nationale</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Conception du go-to-market</h4>
+                <ul>
+                  <li>Conception et suivi de la stratégie de déploiement (pilote puis généralisation) par région et par persona</li>
+                  <li>Conception et lancement des campagnes de communication</li>
+                  <li>Création de kits de communication « prêts à l'emploi » pour les régions, adaptés aux enjeux locaux</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="meta">
+              <section>
+                <h5>Équipe</h5>
+                <ul><li>Développeurs front et back</li><li>Responsable legacy</li><li>Product Designer</li></ul>
+              </section>
+              <section>
+                <h5>Parties prenantes</h5>
+                <ul><li>Équipe Legacy</li><li>Responsables régionaux</li></ul>
+              </section>
+              <section>
+                <h5>Compétences mobilisées</h5>
+                <div class="chips">
+                  <span class="chip">Conformité réglementaire</span>
+                  <span class="chip">Go-to-market</span>
+                  <span class="chip">Pilotage de refonte UX</span>
+                  <span class="chip">Analyse d'impact</span>
+                  <span class="chip">Priorisation</span>
+                </div>
+              </section>
+            </aside>
+          </div>
+          <div class="results">
+            <p>Résultats</p>
+            <div class="rgrid">
+              <div class="r"><b>100 %</b><span>de taux de conformité DSP2 dès le lancement</span></div>
+              <div class="r"><b>&lt; 10 %</b><span>de hausse des demandes de support — adoption maîtrisée</span></div>
+              <div class="r"><b>20+</b><span>responsables régionaux alignés sur une stratégie produit nationale</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- BNP PM -->
+        <article class="fiche" id="bnp-pm">
+          <p class="f-tag"><b>BNP Paribas</b><i>/</i>Product Manager<i>/</i>1 an</p>
+          <h3>Un outil de gestion de projet centralisé pour les équipes Produit et Design</h3>
+          <p class="f-context">Les équipes produit et design disposaient de logiciels de suivi des tâches différents, ce qui complexifiait la circulation de l'information, réduisait la visibilité sur l'avancement des projets et rendait la gestion des dépendances difficile. <b>L'enjeu était de mettre en place un logiciel de gestion de projet centralisé améliorant la transparence, la rapidité de collaboration et le pilotage transverse.</b></p>
+          <div class="f-body">
+            <div class="blocks">
+              <div class="block">
+                <h4>Stratégie &amp; product discovery</h4>
+                <ul>
+                  <li>Identification des pain points par immersion et interviews individuelles</li>
+                  <li>Cartographie du workflow : modélisation des processus métier actuels et cibles pour définir le périmètre fonctionnel</li>
+                  <li>Définition de la vision produit et déclinaison en objectifs opérationnels (North Star Metric, OKR)</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Conception &amp; delivery agile</h4>
+                <ul>
+                  <li>Rédaction des user stories avec critères d'acceptation en Gherkin</li>
+                  <li>Pilotage de la roadmap et arbitrage des priorités avec les équipes techniques</li>
+                  <li>Animation des cérémonies agiles : sprint planning, daily, poker planning, rétrospective</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Lancement du MVP &amp; amélioration continue</h4>
+                <ul>
+                  <li>Définition et suivi du MVP</li>
+                  <li>Analyse des premiers retours d'usage et ajustement des lots suivants</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="meta">
+              <section>
+                <h5>Équipe</h5>
+                <ul><li>1 développeur fullstack</li><li>1 Product Designer</li></ul>
+              </section>
+              <section>
+                <h5>Parties prenantes</h5>
+                <ul><li>Équipe Product</li><li>Équipe Design</li></ul>
+              </section>
+              <section>
+                <h5>Compétences mobilisées</h5>
+                <div class="chips">
+                  <span class="chip">Stratégie produit</span>
+                  <span class="chip">Design Thinking</span>
+                  <span class="chip">Prototypage</span>
+                  <span class="chip">Tests utilisateurs</span>
+                  <span class="chip">Agilité</span>
+                </div>
+              </section>
+            </aside>
+          </div>
+          <div class="results">
+            <p>Résultats</p>
+            <div class="rgrid">
+              <div class="r"><b>−30 %</b><span>de temps consacré au reporting</span></div>
+              <div class="r"><b>82 %</b><span>de CSAT sur le logiciel après 4 mois d'usage</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- AUDIT -->
+        <article class="fiche" id="audit">
+          <p class="f-tag"><b>BNP Paribas</b><i>/</i>Audit de l'organisation produit<i>/</i>4 mois</p>
+          <h3>Diagnostiquer la chaîne de valeur produit et hiérarchiser les chantiers</h3>
+          <p class="f-context">Dans le cadre de la transformation produit de BNP Paribas, j'ai piloté un audit organisationnel visant à identifier des leviers d'efficience. <b>L'objectif était de rationaliser les interactions entre parties prenantes et de fluidifier la circulation de l'information pour maximiser la productivité des équipes tout au long de la chaîne de valeur.</b></p>
+          <div class="f-body">
+            <div class="blocks">
+              <div class="block">
+                <h4>Discovery &amp; diagnostic de l'organisation</h4>
+                <ul>
+                  <li>Immersion et entretiens individuels avec les parties prenantes pour identifier les pain points</li>
+                  <li>Analyse de la gouvernance : revue des instances de décision, de leur pertinence et de leur efficacité</li>
+                  <li>Audit documentaire et outils : analyse du backlog et de la qualité des user stories</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Analyse de la chaîne de valeur produit</h4>
+                <ul>
+                  <li>Cartographie du cycle de vie d'une fonctionnalité, de l'idée à la mise en production, pour identifier les goulots d'étranglement</li>
+                  <li>Revue des scopes et du RACI : répartition des activités et des responsabilités, détection des doublons et des zones de flou</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Restitution &amp; préconisations</h4>
+                <ul>
+                  <li>Rapport d'audit : synthèse des risques organisationnels et des opportunités d'amélioration</li>
+                  <li>Feuille de route de transformation avec hiérarchisation des chantiers</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="meta">
+              <section>
+                <h5>Parties prenantes</h5>
+                <ul><li>Équipe Produit</li><li>Équipe Technique</li><li>Équipe Design</li></ul>
+              </section>
+              <section>
+                <h5>Compétences mobilisées</h5>
+                <div class="chips">
+                  <span class="chip">Gouvernance</span>
+                  <span class="chip">RACI</span>
+                  <span class="chip">Méthodes de priorisation</span>
+                  <span class="chip">Scrum &amp; Kanban</span>
+                  <span class="chip">Conduite du changement</span>
+                  <span class="chip">Jira</span>
+                </div>
+              </section>
+            </aside>
+          </div>
+          <div class="results">
+            <p>Résultats</p>
+            <div class="rgrid">
+              <div class="r"><b>−20 %</b><span>sur le délai de prise en charge des demandes métier</span></div>
+              <div class="r"><b>100 %</b><span>des fiches de poste, scopes d'intervention et responsabilités validés</span></div>
+              <div class="r"><b>Outils</b><span>harmonisation des outils de suivi entre équipes</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PMO -->
+        <article class="fiche" id="pmo">
+          <p class="f-tag"><b>BNP Paribas</b><i>/</i>Lead PMO<i>/</i>3 ans</p>
+          <h3>Piloter le portefeuille digital d'un plan de modernisation de la banque de détail</h3>
+          <p class="f-context">BNP Paribas a lancé le plan DM 2020 pour moderniser rapidement ses activités de banque de détail face à la concurrence digitale et à l'évolution des usages clients. <b>En tant que Lead PMO, j'étais à l'intersection entre la direction stratégique et l'exécution opérationnelle des programmes</b> — un périmètre qui exigeait une vision consolidée de projets transverses, souvent silotés, impliquant des parties prenantes aux intérêts variés.</p>
+          <div class="f-body">
+            <div class="blocks">
+              <div class="block">
+                <h4>Management &amp; pilotage de portefeuille</h4>
+                <ul>
+                  <li>Management d'une équipe de 3 consultants dédiés au pilotage du portefeuille digital BNP Paribas et Hello Bank : <b>10 nouvelles fonctionnalités mobile et web par mois</b></li>
+                  <li>Pilotage et suivi des roadmaps projets</li>
+                  <li>Suivi de la planification, des ressources, des budgets, des risques et des dépendances</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Gouvernance &amp; aide à la décision</h4>
+                <ul>
+                  <li>Préparation et animation des instances de gouvernance</li>
+                  <li>Aide à la décision des responsables dans la gestion de leur portefeuille : remontée d'alertes, états d'avancement, scénarios de priorisation</li>
+                  <li>Reporting auprès de la direction</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h4>Coordination &amp; montée en compétence</h4>
+                <ul>
+                  <li>Coordination entre équipes techniques et métiers</li>
+                  <li>Construction des dispositifs de formation et animation</li>
+                  <li>Accompagnement des chefs de projet et amélioration des pratiques internes</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="meta">
+              <section>
+                <h5>Équipe</h5>
+                <ul><li>Cellule de pilotage de 3 consultants PMO</li></ul>
+              </section>
+              <section>
+                <h5>Parties prenantes</h5>
+                <ul><li>Équipe Produit</li><li>Équipe Technique</li><li>Équipe Design</li><li>Équipe Marketing</li></ul>
+              </section>
+              <section>
+                <h5>Compétences mobilisées</h5>
+                <div class="chips">
+                  <span class="chip">Portfolio management</span>
+                  <span class="chip">Méthodes de priorisation</span>
+                  <span class="chip">Tests fonctionnels &amp; recettes</span>
+                  <span class="chip">Scrum &amp; Kanban</span>
+                  <span class="chip">Conduite du changement</span>
+                  <span class="chip">Jira</span>
+                </div>
+              </section>
+            </aside>
+          </div>
+          <div class="results">
+            <p>Résultats</p>
+            <div class="rgrid">
+              <div class="r"><b>100 %</b><span>des procédures critiques documentées et maintenues à jour</span></div>
+              <div class="r"><b>10<small>/mois</small></b><span>fonctionnalités mobile et web livrées sur le portefeuille</span></div>
+              <div class="r"><b>Satisfaction</b><span>hausse de la satisfaction des équipes digitales</span></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <div>
+        <h2>Compétences &amp; boîte à outils</h2>
+        <p class="sec-sub">Les méthodes que je pratique au quotidien, et les outils sur lesquels je suis opérationnelle immédiatement.</p>
+      </div>
+    </div>
+    <div class="skills">
+      <div class="skillcol">
+        <h3>Produit</h3>
+        <ul>
+          <li>Stratégie et vision produit</li>
+          <li>Discovery &amp; delivery</li>
+          <li>Roadmap et priorisation de backlog</li>
+          <li>Définition et lancement de MVP</li>
+          <li>North Star Metric &amp; OKR</li>
+          <li>User stories, critères d'acceptation (Gherkin)</li>
+          <li>Story mapping</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h3>Recherche &amp; design</h3>
+        <ul>
+          <li>Design Thinking</li>
+          <li>Interviews qualitatives et quantitatives</li>
+          <li>Personas et pain points</li>
+          <li>Experience map &amp; ateliers d'idéation</li>
+          <li>Prototypage et tests utilisateurs</li>
+          <li>Benchmark, SWOT, market research</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h3>Pilotage &amp; organisation</h3>
+        <ul>
+          <li>Agilité : Scrum, Kanban</li>
+          <li>Gouvernance, RACI, instances de décision</li>
+          <li>Portfolio management</li>
+          <li>Conduite du changement</li>
+          <li>Go-to-market et communication produit</li>
+          <li>Conformité en environnement réglementé</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h3>Data &amp; IA</h3>
+        <ul>
+          <li>Data analysis et suivi de la performance</li>
+          <li>Cadrage et déploiement de POC IA</li>
+          <li>RAG et recherche en langage naturel</li>
+          <li>Ops IA et industrialisation des usages</li>
+          <li>Acculturation IA des équipes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="edu">
+      <div>
+        <h4>Formation</h4>
+        <p>ESSEC Business School</p>
+        <p>EM Lyon</p>
+      </div>
+      <div>
+        <h4>Langues</h4>
+        <p>Français</p>
+        <p>Anglais — dossier de compétences disponible en version anglaise</p>
+      </div>
+      <div>
+        <h4>Outils</h4>
+        <p>Jira · Confluence · Figma · Linear</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <span class="sec-num">05</span>
+        <h2>Parlons de votre produit.</h2>
+        <p class="sec-sub">Disponible pour échanger sur des rôles de Senior Product Manager, en environnement produit structuré ou en transformation.</p>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://www.linkedin.com/in/elisacnl/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn" href="mailto:elisaconil@hotmail.com">Écrire un e-mail</a>
+      </div>
+    </div>
+    <footer>
+      <span>Elisa Conil — Senior Product Manager</span>
+      <span>Portfolio · 2026</span>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.mindex a'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var fiches = Array.prototype.slice.call(document.querySelectorAll('.fiche'));
+  if (!('IntersectionObserver' in window) || !fiches.length) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) {
+        links.forEach(function(a){ a.classList.remove('on'); });
+        var a = map[e.target.id];
+        if (a) a.classList.add('on');
+      }
+    });
+  }, { rootMargin: '-90px 0px -65% 0px', threshold: 0 });
+  fiches.forEach(function(f){ io.observe(f); });
+})();
+</script>
